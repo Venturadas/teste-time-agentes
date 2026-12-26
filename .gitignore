@@ -1,0 +1,26 @@
+# Segredos locais: só o modelo sem valores vai para o Git
+.env
+.env.*
+!.env.example
+
+# Backups do banco: contêm dados pessoais
+*.dump
+
+# Build do Maven
+target/
+
+# Dependências e resultados de testes de navegador
+node_modules/
+playwright-report/
+test-results/
+
+# Logs e temporários
+*.log
+*.tmp
+
+# Editores e sistema operacional
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
