@@ -1,0 +1,9 @@
+# Bloqueia tudo e libera só o necessário: um segredo novo não entra por esquecimento.
+*
+!backend
+!frontend
+backend/target
+**/.env*
+**/node_modules
+**/*.dump
+**/*.log

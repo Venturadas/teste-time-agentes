@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# O CI só lê o código: não publica nada.
+permissions:
+  contents: read
+
+# Um novo envio cancela a execução anterior da mesma branch.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # Banco descartável, apagado no fim do job. As senhas não protegem nada real.
+    env:
+      TEST_DB_URL: jdbc:postgresql://localhost:5432/cobrai_teste
+      DB_URL: jdbc:postgresql://localhost:5432/cobrai_teste
+      DB_USER: cobrai_app
+      DB_PASSWORD: app-${{ github.run_id }}
+      DB_MIGRATION_USER: cobrai_dono
+      DB_MIGRATION_PASSWORD: dono-${{ github.run_id }}
+      COOKIE_SECURE: "false"
+    services:
+      postgres:
+        image: postgres:16.16-alpine
+        env:
+          POSTGRES_PASSWORD: admin-${{ github.run_id }}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      # Actions fixadas pelo commit: uma tag pode ser movida, o hash não.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Criar papéis e bancos
+        env:
+          PGPASSWORD: admin-${{ github.run_id }}
+        run: psql -X -q -h localhost -U postgres -d postgres -f infra/criar-papeis.sql
+      - name: Compilar e testar
+        run: mvn -B -ntp -f backend/pom.xml verify
+
+  imagem:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Gerar .env descartável
+        run: |
+          for nome in DB_PASSWORD DB_MIGRATION_PASSWORD POSTGRES_PASSWORD; do
+            echo "$nome=$(openssl rand -hex 24)"
+          done > .env
+      # Além de construir, espera a verificação de saúde: prova que a imagem sobe.
+      - name: Construir e iniciar
+        run: docker compose up --build --detach --wait --wait-timeout 180
+      - name: Mostrar logs se falhar
+        if: failure()
+        run: docker compose logs --no-color

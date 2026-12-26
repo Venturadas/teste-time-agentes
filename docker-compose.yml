@@ -1,0 +1,52 @@
+# Uso local, em http. Para publicar, veja docs/time/deploy.md.
+name: cobrai
+
+services:
+  banco:
+    image: postgres:16.16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Preencha POSTGRES_PASSWORD no .env}
+      # Lidas por infra/criar-papeis.sql na primeira subida.
+      DB_PASSWORD: ${DB_PASSWORD:?Preencha DB_PASSWORD no .env}
+      DB_MIGRATION_PASSWORD: ${DB_MIGRATION_PASSWORD:?Preencha DB_MIGRATION_PASSWORD no .env}
+    volumes:
+      - dados:/var/lib/postgresql/data
+      - ./infra:/infra:ro
+      - ./infra/iniciar-docker.sh:/docker-entrypoint-initdb.d/iniciar-docker.sh:ro
+    # Sem "ports": só a aplicação alcança o banco, pela rede interna.
+    healthcheck:
+      # Por TCP, porque durante a criação dos papéis o banco só atende pelo socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  app:
+    build: .
+    image: cobrai:local
+    depends_on:
+      banco:
+        condition: service_healthy
+    environment:
+      # Dentro da rede do Compose o banco se chama "banco", não localhost.
+      DB_URL: jdbc:postgresql://banco:5432/cobrai
+      DB_USER: cobrai_app
+      DB_PASSWORD: ${DB_PASSWORD:?Preencha DB_PASSWORD no .env}
+      DB_MIGRATION_USER: cobrai_dono
+      DB_MIGRATION_PASSWORD: ${DB_MIGRATION_PASSWORD:?Preencha DB_MIGRATION_PASSWORD no .env}
+      PORT: "8080"
+      # Fixo em false porque aqui é http: com true, o navegador pode recusar o
+      # cookie e o login não funciona. Em produção, com HTTPS, use true.
+      COOKIE_SECURE: "false"
+    ports:
+      # Só este computador acessa, já que não há HTTPS.
+      - "127.0.0.1:${PORT:-8080}:8080"
+    mem_limit: 512m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+volumes:
+  dados:
