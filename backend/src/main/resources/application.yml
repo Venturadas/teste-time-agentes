@@ -1,0 +1,88 @@
+# Tudo o que muda entre computador local, teste e produção vem de variáveis de ambiente.
+# Senhas não têm valor padrão: sem elas a aplicação nem inicia, em vez de subir insegura.
+server:
+  port: ${PORT:8080}
+  # "none" ignora X-Forwarded-For, que qualquer cliente pode inventar para fugir dos limites por IP.
+  # Use "native" somente atrás de um proxy seu que preencha esse cabeçalho.
+  forward-headers-strategy: ${FORWARD_HEADERS_STRATEGY:none}
+  compression:
+    enabled: true
+    min-response-size: 1KB
+    additional-mime-types: image/svg+xml
+  tomcat:
+    max-http-form-post-size: 16KB
+  servlet:
+    session:
+      timeout: 2h
+      # Só cookie: o identificador da sessão nunca aparece na URL.
+      tracking-modes: cookie
+      cookie:
+        name: COBRAI_SESSAO
+        path: /
+        http-only: true
+        same-site: lax
+        secure: ${COOKIE_SECURE:true}
+
+spring:
+  application:
+    name: cobrai
+  autoconfigure:
+    # O login é nosso. Sem isto, o Spring criaria um usuário padrão e mostraria a senha dele no log.
+    exclude: org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      connection-timeout: 5000
+      data-source-properties:
+        # O detalhe do erro do PostgreSQL traz os valores da linha (e-mail, nome); não pode ir ao log.
+        logServerErrorDetail: false
+  # As migrations usam outro usuário: o da aplicação não pode alterar tabelas.
+  flyway:
+    user: ${DB_MIGRATION_USER}
+    password: ${DB_MIGRATION_PASSWORD}
+  jpa:
+    # false: a conexão volta ao pool quando o service termina, sem consultas escondidas depois dele.
+    open-in-view: false
+    hibernate:
+      # Só confere se as entidades batem com as tabelas. Quem altera o banco é a migration.
+      ddl-auto: validate
+  jackson:
+    mapper:
+      # Recusa "150.00" (texto) onde o contrato pede número.
+      allow-coercion-of-scalars: false
+    deserialization:
+      # Recusa 7.9 em um id, em vez de cortar para 7.
+      accept-float-as-int: false
+  web:
+    resources:
+      cache:
+        # O navegador guarda o arquivo, mas pergunta se mudou (304 se não). Os nomes não têm versão,
+        # então um prazo fixo deixaria gente com JavaScript antigo depois de uma atualização.
+        cachecontrol:
+          no-cache: true
+  mvc:
+    formcontent:
+      filter:
+        # A API só recebe JSON; este filtro leria formulários inteiros antes do nosso limite de tamanho.
+        enabled: false
+  servlet:
+    multipart:
+      enabled: false
+
+management:
+  endpoints:
+    web:
+      discovery:
+        enabled: false
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  pattern:
+    # Mostra em cada linha o identificador da requisição (ver IdentificadorDaRequisicaoFilter).
+    correlation: "[%X{requisicao:-}] "
