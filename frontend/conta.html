@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Conta | Cobraí</title>
+  <meta name="description" content="Sua conta no Cobraí.">
+  <meta name="theme-color" content="#e9edf7">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/variaveis.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="module" src="js/paginas/conta.js"></script>
+</head>
+<body class="interna">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <a class="marca" href="painel.html">Cobraí</a>
+    <nav class="navegacao" aria-label="Principal">
+      <a href="painel.html">Painel</a>
+      <a href="cobrancas.html">Cobranças</a>
+      <a href="clientes.html">Clientes</a>
+      <a href="conta.html" aria-current="page">Conta</a>
+    </nav>
+  </header>
+  <main class="conteudo" id="conteudo" tabindex="-1">
+    <noscript><p class="aviso">O Cobraí precisa do JavaScript ligado para funcionar.</p></noscript>
+    <div class="cabecalho"><h1>Conta</h1></div>
+    <div id="conta" tabindex="-1"></div>
+  </main>
+
+  <dialog class="perigo" id="dialogo-exclusao" aria-labelledby="titulo-dialogo" aria-describedby="texto-dialogo">
+    <h2 id="titulo-dialogo">Excluir sua conta?</h2>
+    <p id="texto-dialogo">Sua conta, seus clientes e suas cobranças serão apagados. Não dá para desfazer.</p>
+    <form class="formulario" id="formulario" method="post" novalidate>
+      <p class="erro-geral" data-erro-geral role="alert" tabindex="-1" hidden></p>
+      <div class="campo">
+        <label for="senha">Digite sua senha para confirmar</label>
+        <input id="senha" name="senha" type="password" autocomplete="current-password" required aria-describedby="erro-senha">
+        <p class="erro-campo" id="erro-senha" hidden></p>
+      </div>
+      <div class="dialogo-acoes">
+        <button class="botao botao--contorno" type="button" data-fechar>Cancelar</button>
+        <button class="botao botao--perigo" type="submit">Excluir conta</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

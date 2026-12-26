@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cobranças | Cobraí</title>
+  <meta name="description" content="Suas cobranças.">
+  <meta name="theme-color" content="#e9edf7">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/variaveis.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="module" src="js/paginas/cobrancas.js"></script>
+</head>
+<body class="interna">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <a class="marca" href="painel.html">Cobraí</a>
+    <nav class="navegacao" aria-label="Principal">
+      <a href="painel.html">Painel</a>
+      <a href="cobrancas.html" aria-current="page">Cobranças</a>
+      <a href="clientes.html">Clientes</a>
+      <a href="conta.html">Conta</a>
+    </nav>
+  </header>
+  <main class="conteudo" id="conteudo" tabindex="-1">
+    <noscript><p class="aviso">O Cobraí precisa do JavaScript ligado para funcionar.</p></noscript>
+    <div class="cabecalho">
+      <h1>Cobranças</h1>
+      <button class="botao" type="button" id="nova-cobranca">Nova cobrança</button>
+    </div>
+    <nav class="filtros" id="filtros" aria-label="Filtrar por situação">
+      <a href="cobrancas.html" data-situacao="">Todas</a>
+      <a href="cobrancas.html?situacao=ATRASADA" data-situacao="ATRASADA">Atrasadas</a>
+      <a href="cobrancas.html?situacao=PENDENTE" data-situacao="PENDENTE">Pendentes</a>
+      <a href="cobrancas.html?situacao=PAGA" data-situacao="PAGA">Pagas</a>
+    </nav>
+    <div id="lista" tabindex="-1"></div>
+  </main>
+
+  <dialog id="dialogo-cobranca" aria-labelledby="titulo-dialogo">
+    <h2 id="titulo-dialogo" tabindex="-1">Nova cobrança</h2>
+    <!-- Mostra "carregando", erro ou "sem clientes" antes de liberar o formulário. -->
+    <div id="preparo" tabindex="-1"></div>
+    <form class="formulario" id="formulario" method="post" novalidate hidden>
+      <p class="erro-geral" data-erro-geral role="alert" tabindex="-1" hidden></p>
+      <div class="campo" id="campo-filtro" hidden>
+        <label for="filtro-cliente">Procurar cliente</label>
+        <input id="filtro-cliente" type="search" maxlength="100" autocomplete="off" aria-describedby="resultado-filtro">
+        <p class="ajuda" id="resultado-filtro" role="status"></p>
+      </div>
+      <div class="campo">
+        <label for="clienteId">Cliente</label>
+        <select id="clienteId" name="clienteId" required aria-describedby="erro-clienteId"></select>
+        <p class="erro-campo" id="erro-clienteId" hidden></p>
+      </div>
+      <div class="campo">
+        <label for="descricao">Descrição</label>
+        <input id="descricao" name="descricao" type="text" autocomplete="off" maxlength="200" required aria-describedby="ajuda-descricao erro-descricao">
+        <p class="ajuda" id="ajuda-descricao">Aparece na mensagem para o cliente.</p>
+        <p class="erro-campo" id="erro-descricao" hidden></p>
+      </div>
+      <div class="dupla">
+        <div class="campo">
+          <label for="valor">Valor em reais</label>
+          <input id="valor" name="valor" type="text" inputmode="decimal" autocomplete="off" placeholder="150,00" required aria-describedby="erro-valor">
+          <p class="erro-campo" id="erro-valor" hidden></p>
+        </div>
+        <div class="campo">
+          <label for="vencimento">Vencimento</label>
+          <input id="vencimento" name="vencimento" type="date" min="2000-01-01" max="2100-12-31" required aria-describedby="erro-vencimento">
+          <p class="erro-campo" id="erro-vencimento" hidden></p>
+        </div>
+      </div>
+      <div class="dialogo-acoes">
+        <button class="botao botao--contorno" type="button" data-fechar>Cancelar</button>
+        <button class="botao" type="submit">Salvar cobrança</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

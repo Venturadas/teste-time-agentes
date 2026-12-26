@@ -1,0 +1,43 @@
+/* Só a página inicial usa este arquivo. */
+.abertura { background: var(--via-amarela); border-bottom: 4px dashed var(--mesa); }
+.abertura-dentro {
+  display: grid;
+  gap: var(--e6);
+  max-width: var(--largura);
+  margin-inline: auto;
+  padding: var(--e4) var(--margem) var(--e7);
+}
+.abertura h1 { font-size: clamp(2.75rem, 1.6rem + 5.6vw, 5rem); font-weight: 900; line-height: 0.98; letter-spacing: -0.035em; }
+.abertura-texto > p { max-width: 32rem; margin-block: var(--e4) var(--e5); font-size: 1.1875rem; }
+.abertura .botao--contorno:hover { background: var(--papel); }
+.abertura .acoes { gap: var(--e3); }
+
+/* Demonstração: o recibo atrasado e a mensagem que sai dele. */
+.exemplo figcaption { margin-bottom: var(--e2); font-weight: 600; }
+.exemplo .talao { max-width: 30rem; }
+.mensagem {
+  position: relative;
+  max-width: 25rem;
+  margin: var(--e4) 0 0 auto;
+  padding: var(--e4);
+  border-radius: 1rem 1rem 0 1rem;
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.passos { display: grid; gap: var(--e5); margin-block: var(--e5) var(--e6); counter-reset: passo; }
+.passos li { counter-increment: passo; display: grid; grid-template-columns: 3rem 1fr; }
+.passos li::before { content: counter(passo); grid-row: span 2; font-size: 2.5rem; font-weight: 900; line-height: 0.9; }
+.passos h3 { font-size: 1.1875rem; }
+.passos p { max-width: 26rem; color: var(--tinta-suave); }
+.limites { max-width: 40rem; padding: var(--e4) var(--e5); background: var(--papel); }
+
+@media (min-width: 40rem) {
+  .passos { grid-template-columns: repeat(3, 1fr); }
+  .passos li { grid-template-columns: 1fr; align-content: start; gap: var(--e2); }
+  .passos li::before { grid-row: auto; }
+}
+@media (min-width: 60rem) {
+  .abertura-dentro { grid-template-columns: 1.15fr 1fr; align-items: center; padding-block: var(--e6) 5rem; }
+  .exemplo .recibo { grid-template-columns: 5rem minmax(0, 1fr); }
+}

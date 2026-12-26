@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Entrar | Cobraí</title>
+  <meta name="description" content="Entre na sua conta do Cobraí.">
+  <meta name="theme-color" content="#e9edf7">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/variaveis.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="module" src="js/paginas/entrar.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html">Cobraí</a>
+  </header>
+  <main class="conteudo">
+    <noscript><p class="aviso">O Cobraí precisa do JavaScript ligado para funcionar.</p></noscript>
+    <div class="folha">
+      <h1>Entrar</h1>
+      <p class="aviso" id="aviso" role="status" hidden></p>
+      <form class="formulario" id="formulario" method="post" novalidate>
+        <p class="erro-geral" data-erro-geral role="alert" tabindex="-1" hidden></p>
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required aria-describedby="erro-email">
+          <p class="erro-campo" id="erro-email" hidden></p>
+        </div>
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <input id="senha" name="senha" type="password" autocomplete="current-password" required aria-describedby="erro-senha">
+          <p class="erro-campo" id="erro-senha" hidden></p>
+        </div>
+        <button class="botao" type="submit">Entrar</button>
+      </form>
+      <p class="rodape">Ainda não tem conta? <a href="cadastro.html">Criar conta</a></p>
+    </div>
+  </main>
+</body>
+</html>

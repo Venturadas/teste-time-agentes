@@ -1,0 +1,52 @@
+/*
+  Todas as decisões visuais ficam aqui.
+  A identidade vem do talão de recibo: tinta de caneta azul sobre as vias
+  coloridas. Cada situação de cobrança tem a cor de uma via.
+*/
+@font-face {
+  font-family: "Gabarito";
+  src: url("../fontes/gabarito.woff2") format("woff2");
+  font-weight: 400 900; /* fonte variável: um arquivo cobre todos os pesos */
+  font-display: swap;   /* mostra o texto já, com a fonte do sistema */
+}
+
+:root {
+  color-scheme: light;
+
+  /* Tinta e papel */
+  --tinta: #14215a;
+  --tinta-suave: #48537f;
+  --caneta: #1f3fc4;
+  --caneta-forte: #162f97;
+  --papel: #ffffff;
+  --mesa: #e9edf7;
+  --linha: #b9c2dd;
+  --borda-campo: #6a759f; /* 3:1 contra o papel, exigido em campos */
+
+  /* Vias do talão, uma por situação */
+  --via-amarela: #ffe066; /* pendente */
+  --via-rosa: #ffc9d3;    /* atrasada */
+  --via-verde: #c9ebd3;   /* paga */
+  --vermelho: #9e1233;
+  --verde: #0f5f35;
+
+  --fonte: "Gabarito", system-ui, "Segoe UI", Roboto, sans-serif;
+
+  --texto-p: 0.9375rem;
+  --texto-m: 1.0625rem;
+  --texto-g: 1.375rem;
+  --texto-xg: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+
+  --e1: 0.25rem;
+  --e2: 0.5rem;
+  --e3: 0.75rem;
+  --e4: 1rem;
+  --e5: 1.5rem;
+  --e6: 2.5rem;
+  --e7: 4rem;
+
+  --raio: 0.5rem;
+  --toque: 2.875rem; /* 46px: acima do mínimo de 44px para o dedo */
+  --largura: 64rem;
+  --margem: clamp(1rem, 4vw, 2.5rem);
+}

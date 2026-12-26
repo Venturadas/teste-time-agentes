@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Painel | Cobraí</title>
+  <meta name="description" content="Quanto você tem a receber.">
+  <meta name="theme-color" content="#e9edf7">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/variaveis.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="module" src="js/paginas/painel.js"></script>
+</head>
+<body class="interna">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <a class="marca" href="painel.html">Cobraí</a>
+    <nav class="navegacao" aria-label="Principal">
+      <a href="painel.html" aria-current="page">Painel</a>
+      <a href="cobrancas.html">Cobranças</a>
+      <a href="clientes.html">Clientes</a>
+      <a href="conta.html">Conta</a>
+    </nav>
+  </header>
+  <main class="conteudo" id="conteudo" tabindex="-1">
+    <noscript><p class="aviso">O Cobraí precisa do JavaScript ligado para funcionar.</p></noscript>
+    <div class="cabecalho">
+      <h1>Painel</h1>
+      <a class="botao" href="cobrancas.html?nova=1">Nova cobrança</a>
+    </div>
+    <div id="painel" tabindex="-1"></div>
+  </main>
+</body>
+</html>

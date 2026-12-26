@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cobraí: saiba quem te deve e cobre pelo WhatsApp</title>
+  <meta name="description" content="Anote suas cobranças, veja o que atrasou e abra a mensagem pronta no WhatsApp.">
+  <meta name="theme-color" content="#ffe066">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/variaveis.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/inicio.css">
+  <script type="module" src="js/paginas/inicio.js"></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <main id="conteudo" tabindex="-1">
+    <div class="abertura">
+      <header class="topo">
+        <a class="marca" href="index.html">Cobraí</a>
+        <a class="botao-texto" id="link-entrar" href="entrar.html">Entrar</a>
+      </header>
+      <div class="abertura-dentro">
+        <div class="abertura-texto">
+          <p class="aviso" id="aviso" role="status" hidden></p>
+          <h1>Quem te deve, quanto e desde quando.</h1>
+          <p>Anote o serviço que ainda não te pagaram. O Cobraí mostra o que venceu e deixa a mensagem de cobrança pronta no WhatsApp.</p>
+          <div class="acoes">
+            <a class="botao" id="link-principal" href="cadastro.html">Criar conta</a>
+          </div>
+        </div>
+        <figure class="exemplo">
+          <figcaption>Exemplo de cobrança e da mensagem que ela gera</figcaption>
+          <div class="talao">
+            <div class="recibo recibo--atrasada">
+              <p class="canhoto"><span class="dia">20</span> <span class="mes">dez</span></p>
+              <div class="recibo-corpo recibo-dados">
+                <p class="recibo-cliente">Marcos Lima</p>
+                <p class="recibo-valor">R$ 150,00</p>
+                <p class="recibo-descricao">Instalação elétrica</p>
+                <p class="recibo-situacao">Atrasada há 6 dias</p>
+              </div>
+            </div>
+          </div>
+          <p class="mensagem">Olá, Marcos Lima! Tudo bem? A cobrança “Instalação elétrica”, de R$ 150,00, venceu em 20/12/2026 e ainda está em aberto por aqui. Consegue me dar um retorno?</p>
+        </figure>
+      </div>
+    </div>
+
+    <section class="conteudo" aria-labelledby="titulo-passos">
+      <h2 id="titulo-passos">Como funciona</h2>
+      <ol class="passos">
+        <li><h3>Cadastre o cliente</h3><p>Basta o nome. Com o telefone, dá para cobrar pelo WhatsApp.</p></li>
+        <li><h3>Anote a cobrança</h3><p>O que foi feito, o valor e o dia do vencimento.</p></li>
+        <li><h3>Cobre quando precisar</h3><p>Abra a mensagem pronta, revise e envie. Quando receber, marque como paga.</p></li>
+      </ol>
+      <p class="limites">O Cobraí não envia mensagens sozinho e não recebe pagamentos. Quem fala com o seu cliente é sempre você.</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,406 @@
+/* Base ------------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+/* Garante que "hidden" vença qualquer display definido abaixo. */
+[hidden] { display: none !important; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--mesa);
+  color: var(--tinta);
+  font: 400 var(--texto-m)/1.5 var(--fonte);
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+h1 { font-size: var(--texto-xg); font-weight: 800; letter-spacing: -0.015em; }
+h2 { font-size: var(--texto-g); font-weight: 700; }
+
+a { color: var(--caneta); text-underline-offset: 0.2em; }
+a:hover { color: var(--caneta-forte); }
+ul, ol { padding: 0; list-style: none; }
+
+:focus-visible {
+  outline: 3px solid var(--caneta);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+/* Títulos e regiões recebem foco só por JavaScript; não são controles. */
+[tabindex="-1"]:focus-visible { outline: none; }
+
+/* Texto só para leitor de tela. */
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pular {
+  position: absolute;
+  left: var(--e4);
+  top: -5rem;
+  z-index: 10;
+  padding: var(--e3) var(--e4);
+  background: var(--tinta);
+  color: var(--papel);
+}
+.pular:focus { top: var(--e2); color: var(--papel); }
+
+/* Topo e navegação ------------------------------------------------------ */
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e4);
+  max-width: var(--largura);
+  min-height: 4rem;
+  margin-inline: auto;
+  padding: var(--e2) var(--margem);
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toque);
+  color: var(--tinta);
+  font-size: 1.625rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+/* No celular a navegação fica embaixo, ao alcance do polegar. */
+.navegacao {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 5;
+  display: flex;
+  background: var(--papel);
+  border-top: 1px solid var(--linha);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.navegacao a {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 3.5rem;
+  border-top: 4px solid transparent;
+  color: var(--tinta-suave);
+  font-size: var(--texto-p);
+  font-weight: 600;
+  text-decoration: none;
+}
+.navegacao a:focus-visible { outline-offset: -4px; }
+.navegacao a[aria-current="page"] {
+  border-top-color: var(--caneta);
+  color: var(--tinta);
+  font-weight: 800;
+}
+
+.conteudo {
+  max-width: var(--largura);
+  margin-inline: auto;
+  padding: var(--e4) var(--margem) var(--e7);
+}
+
+/* Só as telas internas têm a barra fixa, então só elas reservam espaço. */
+.interna { padding-bottom: 4.5rem; scroll-padding-bottom: 5rem; }
+.interna .conteudo { padding-bottom: var(--e6); }
+
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e3) var(--e4);
+  margin-bottom: var(--e5);
+}
+
+/* Botões ---------------------------------------------------------------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--toque);
+  padding: var(--e2) 1.125rem;
+  border: 2px solid var(--caneta);
+  border-radius: var(--raio);
+  background: var(--caneta);
+  color: var(--papel);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.botao:hover { background: var(--caneta-forte); border-color: var(--caneta-forte); color: var(--papel); }
+.botao:disabled { opacity: 0.6; cursor: progress; }
+
+.botao--contorno { background: transparent; color: var(--caneta); }
+.botao--contorno:hover { background: var(--mesa); color: var(--caneta-forte); }
+.botao--perigo { background: var(--vermelho); border-color: var(--vermelho); }
+.botao--perigo:hover { background: #7c0c27; border-color: #7c0c27; }
+
+.botao-texto {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toque);
+  padding: 0 var(--e2);
+  border: 0;
+  background: none;
+  color: var(--caneta);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.botao-texto:hover { color: var(--caneta-forte); }
+.botao-texto:disabled { opacity: 0.6; cursor: progress; }
+
+/* Formulários ----------------------------------------------------------- */
+.formulario { display: grid; gap: var(--e4); }
+
+.campo { display: grid; gap: var(--e1); min-width: 0; }
+.campo label { font-weight: 700; }
+.campo .ajuda { color: var(--tinta-suave); font-size: var(--texto-p); }
+
+.campo input, .campo select, .busca input {
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding: var(--e2) var(--e3);
+  border: 1.5px solid var(--borda-campo);
+  border-radius: var(--raio);
+  background: var(--papel);
+  color: var(--tinta);
+  font: inherit; /* 17px: acima dos 16px que evitam o zoom do iPhone */
+}
+.campo [aria-invalid="true"] { border-color: var(--vermelho); border-width: 2.5px; }
+
+.erro-campo { color: var(--vermelho); font-size: var(--texto-p); font-weight: 600; }
+.erro-geral {
+  padding: var(--e3) var(--e4);
+  border-left: 5px solid var(--vermelho);
+  background: var(--via-rosa);
+  color: var(--tinta);
+}
+
+.dupla { display: grid; gap: var(--e4); }
+
+.busca { display: flex; gap: var(--e2); margin-bottom: var(--e4); }
+.busca input { flex: 1; }
+
+/* Telas de entrar e cadastrar: uma folha do talão com o picote no topo. */
+.folha {
+  max-width: 28rem;
+  margin: var(--e4) auto 0;
+  padding: var(--e6) clamp(1.25rem, 6vw, 2.5rem);
+  border-top: 0.75rem solid var(--via-amarela);
+  background: var(--papel);
+}
+.folha h1 { margin-bottom: var(--e5); }
+.folha .rodape { margin-top: var(--e5); }
+.folha .erro-geral, .folha .aviso { margin-bottom: var(--e4); }
+.aviso { padding: var(--e3) var(--e4); background: var(--via-amarela); }
+
+/* Estados de uma região com dados --------------------------------------- */
+.estado { display: grid; justify-items: start; gap: var(--e3); padding: var(--e6) var(--e5); background: var(--papel); }
+.estado p { max-width: 34rem; color: var(--tinta-suave); }
+.estado--erro { border-left: 5px solid var(--vermelho); }
+
+/* Painel: o talão aberto ------------------------------------------------- */
+.vias { display: grid; margin-bottom: var(--e6); }
+.via { position: relative; padding: var(--e5) clamp(1.25rem, 4vw, 2.5rem); }
+.via dt { font-weight: 700; }
+.via dd { font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+
+.via--receber { background: var(--via-amarela); padding-block: var(--e6); }
+.via--receber dt { font-size: var(--texto-g); }
+.via--receber .valor { font-size: clamp(2.75rem, 13.5vw, 6.25rem); }
+.via--receber .valor--longo { font-size: clamp(1.75rem, 8.5vw, 4rem); }
+
+.via--atrasado { background: var(--via-rosa); }
+.via--recebido { background: var(--papel); }
+.via--atrasado .valor { color: var(--vermelho); font-size: 2.25rem; }
+.via--recebido .valor { font-size: 1.75rem; }
+.via--atrasado .valor--longo, .via--recebido .valor--longo { font-size: 1.5rem; }
+/* Sem nada atrasado, a via rosa não alarma à toa. */
+.via--zerada { background: var(--papel); }
+.via--zerada .valor { color: var(--tinta); }
+.via .detalhe { margin-top: var(--e2); font-size: var(--texto-m); font-weight: 400; letter-spacing: 0; line-height: 1.4; }
+.via .detalhe a { display: inline-flex; align-items: center; min-height: var(--toque); color: var(--tinta); font-weight: 700; }
+
+/* Picote: a linha tracejada por onde a via se destaca. */
+.via + .via { border-top: 3px dashed var(--mesa); }
+
+/* Lista de cobranças: cada item é um canhoto (data) mais o recibo -------- */
+.talao { background: var(--papel); }
+
+.recibo { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); }
+.recibo + .recibo { border-top: 3px dashed var(--mesa); }
+
+.canhoto {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding: var(--e4) var(--e1);
+  border-right: 3px dashed var(--papel);
+  background: var(--via-amarela);
+  line-height: 1.1;
+}
+.recibo--atrasada .canhoto { background: var(--via-rosa); }
+.recibo--paga .canhoto { background: var(--via-verde); }
+.canhoto .dia { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.canhoto .mes { font-weight: 600; }
+.canhoto .ano { font-size: var(--texto-p); }
+
+.recibo-corpo { min-width: 0; padding: var(--e4) var(--e4) var(--e3); }
+.recibo-dados { display: grid; gap: 0 var(--e4); }
+.recibo-cliente { font-size: 1.1875rem; font-weight: 700; line-height: 1.3; }
+.recibo-descricao { color: var(--tinta-suave); }
+.recibo-valor { margin-top: var(--e2); font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.recibo-situacao { font-weight: 600; }
+.recibo--atrasada .recibo-situacao { color: var(--vermelho); }
+.recibo--paga .recibo-situacao { color: var(--verde); }
+
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e2); margin-top: var(--e3); }
+
+/* Links de ação têm folga lateral para o toque; o recuo negativo alinha o texto. */
+.cabecalho .botao-texto, .topo .botao-texto, .recibo .acoes .botao-texto:first-child { margin-inline: calc(-1 * var(--e2)); }
+
+/* No celular, cada botão do recibo ocupa a linha inteira. */
+@media (max-width: 39.99rem) {
+  .recibo .acoes .botao { flex: 1 1 100%; padding-inline: var(--e2); }
+  .recibo .acoes { gap: var(--e2) 0; margin-inline: calc(-1 * var(--e2)); }
+  .recibo .acoes .botao { margin-inline: var(--e2); }
+  .recibo .acoes .botao-texto:first-child { margin-inline: 0; }
+}
+
+/* Lista de clientes ------------------------------------------------------ */
+.pessoa { padding: var(--e4) var(--e4) var(--e3); }
+.pessoa + .pessoa { border-top: 1px solid var(--linha); }
+.pessoa-nome { font-size: 1.1875rem; font-weight: 700; }
+.pessoa-contato { color: var(--tinta-suave); }
+.pessoa-contato span { display: block; overflow-wrap: anywhere; }
+.pessoa .acoes { margin: var(--e1) 0 0 calc(-1 * var(--e2)); gap: 0; }
+
+/* Filtro por situação ---------------------------------------------------- */
+.filtros { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--e2); margin-bottom: var(--e4); }
+.filtros a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--toque);
+  padding: 0 var(--e4);
+  border: 2px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--papel);
+  font-weight: 600;
+  text-decoration: none;
+}
+.filtros a[aria-current="true"] { border-color: var(--tinta); background: var(--tinta); color: var(--papel); font-weight: 700; }
+
+.paginacao { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e3); margin-top: var(--e4); }
+.contagem { margin-bottom: var(--e2); color: var(--tinta-suave); }
+
+/* Conta ------------------------------------------------------------------ */
+.bloco { padding: var(--e5); background: var(--papel); }
+.bloco + .bloco { margin-top: var(--e5); }
+.bloco h2 { margin-bottom: var(--e2); }
+.bloco p { max-width: 38rem; margin-bottom: var(--e4); overflow-wrap: anywhere; }
+
+/* Janelas (dialog) ------------------------------------------------------- */
+dialog {
+  width: 100%;
+  max-width: 100%;
+  max-height: 92dvh;
+  margin: auto 0 0; /* no celular, sobe a partir da base da tela */
+  padding: var(--e5) var(--margem) calc(var(--e5) + env(safe-area-inset-bottom));
+  border: 0;
+  border-top: 0.75rem solid var(--via-amarela);
+  background: var(--papel);
+  color: var(--tinta);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: rgb(20 33 90 / 0.6); }
+dialog.perigo { border-top-color: var(--via-rosa); }
+dialog h2 { margin-bottom: var(--e4); }
+dialog .erro-geral { margin-block: var(--e4); }
+.dialogo-acoes { display: flex; flex-wrap: wrap; gap: var(--e3); margin-top: var(--e5); }
+.dialogo-acoes .botao { flex: 1 1 8rem; }
+dialog > p { margin-bottom: var(--e4); }
+dialog .estado { padding: 0; }
+dialog .estado h2 { margin-bottom: 0; }
+
+/* Aviso rápido ------------------------------------------------------------ */
+.recado {
+  position: fixed;
+  inset: auto var(--e4) calc(4.5rem + env(safe-area-inset-bottom));
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e3);
+  max-width: 30rem;
+  margin-inline: auto;
+  padding: var(--e2) var(--e2) var(--e2) var(--e4);
+  border-radius: var(--raio);
+  background: var(--tinta);
+  color: var(--papel);
+}
+.recado--erro { background: var(--vermelho); }
+.recado .botao-texto { flex: none; color: var(--papel); }
+.recado :focus-visible { outline-color: var(--papel); }
+
+/* A partir de 40rem (640px) ------------------------------------------------ */
+@media (min-width: 40rem) {
+  .navegacao { position: static; gap: var(--e2); border: 0; background: none; padding: 0; }
+  .navegacao a { flex: none; min-height: var(--toque); padding: 0 var(--e3); border-top: 0; border-bottom: 4px solid transparent; font-size: var(--texto-m); }
+  .navegacao a[aria-current="page"] { border-bottom-color: var(--caneta); }
+  .interna { padding-bottom: 0; }
+  .conteudo { padding-top: var(--e5); }
+
+  .filtros { display: flex; }
+  .dupla { grid-template-columns: 1fr 1fr; align-items: start; }
+  .busca { max-width: 32rem; }
+
+  /* A via amarela domina; as outras duas são destacáveis ao lado. */
+  .vias { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
+  .via--receber { grid-row: span 2; display: flex; flex-direction: column; justify-content: center; }
+  .via--receber .valor { font-size: clamp(3rem, 8.4vw, 6rem); }
+  .via--receber .valor--longo { font-size: clamp(2rem, 4.8vw, 3.5rem); }
+  .via--atrasado .valor--longo, .via--recebido .valor--longo { font-size: clamp(1.0625rem, 2.5vw, 1.625rem); }
+  .via--atrasado, .via--recebido { border-left: 3px dashed var(--mesa); }
+  .vias .via--atrasado { border-top: 0; }
+
+  .recibo { grid-template-columns: 6rem minmax(0, 1fr); }
+  .canhoto .dia { font-size: 2.5rem; }
+  .recibo-corpo { padding: var(--e4) var(--e5); }
+  .recibo-dados { grid-template-columns: minmax(0, 1fr) auto; }
+  .recibo-valor { margin-top: 0; }
+  .recibo-valor, .recibo-situacao { text-align: right; }
+
+  .pessoa { padding-inline: var(--e5); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--e5); }
+  .pessoa > div:first-child { flex: 1 1 14rem; min-width: 0; }
+  .pessoa .acoes { margin: 0; }
+
+  dialog { width: 32rem; margin: auto; padding: var(--e5) var(--e6) var(--e6); }
+  .recado { bottom: var(--e5); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .recado { animation: subir 180ms ease-out; }
+  @keyframes subir { from { transform: translateY(1rem); opacity: 0; } }
+}
